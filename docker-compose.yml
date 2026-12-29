@@ -23,7 +23,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: Dockerfile.api
+      dockerfile: dockerfile.api
       target: runtime
     container_name: cancer_sein_api
     ports:
@@ -37,8 +37,8 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
-      interval: 30s
-      timeout: 10s
+      interval: 10s
+      timeout: 60s
       retries: 3
       start_period: 15s
     deploy:
@@ -50,7 +50,7 @@ services:
   streamlit:
     build:
       context: .
-      dockerfile: Dockerfile.streamlit
+      dockerfile: dockerfile.streamlit
       target: runtime
     container_name: cancer_interface
     ports:
@@ -72,10 +72,10 @@ services:
         condition: service_healthy   
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')\""]
-      interval: 30s
-      timeout: 10s
+      interval: 10s
+      timeout: 60s
       retries: 3
-      start_period: 30s
+      start_period: 15s
     deploy:
       resources:
         limits: { memory: 1G }
